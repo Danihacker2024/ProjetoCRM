@@ -23,6 +23,8 @@ function menu(){
     .then((resp)=>{
         const op = resp['action']
         console.log(op)
+        if(op=== 'Pipeline de Vendas')
+            exibirPipeline()
         if(op === 'Cadastrar lead'){
             cadastrarLead()
         }else if(op==='Registrar atividades'){
@@ -156,6 +158,14 @@ function getLead(nomeLead){
         flag:'r'
     })
     return JSON.parse(leadJson)
+}
+
+function exibirPipeline(){
+    console.log(chalk.gray('Constato Inicial'))
+    console.log(chalk.gray('Proposta apresentada'))
+    console.log(chalk.gray('Negociação'))
+    console.log(chalk.gray('Fechamento'))
+    menu()
 }
 
 menu()
