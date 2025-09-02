@@ -102,7 +102,7 @@ function criarAtividade(nomeLead){
         type:'list',
         name:'statusFunil',
         message:'Qual o status do funil para o lead atual?',
-        choice: ['Inicio','Proposta','Negociação','Fechamento']
+        choices: ['Inicio','Proposta','Negociação','Fechamento']
     },
     {
         name:'historico',
@@ -124,7 +124,7 @@ function criarAtividade(nomeLead){
         if(!fs.existsSync('atividades'))
             fs.mkdirSync('atividades')
         jsonAtividade = `{"nomeVendedor":"${nomeVendedor}","nomeLead":"${nomeLead}","statusFunil":"${statusFunil}","historico":"${historico}"}`
-        fs.writeFileSync(`atividades:/${logAtividade}.json`,jsonAtividade,function(err){
+        fs.writeFileSync(`atividades/${logAtividade}.json`,jsonAtividade,function(err){
            console.log(err)
         })
          console.log(chalk.green('Atividade Criada com sucesso'))
