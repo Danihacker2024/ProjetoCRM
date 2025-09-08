@@ -16,6 +16,8 @@ function menu(){
             'Cadastrar lead',
             'Registrar atividades',
             'Atualizar Lead',
+            'Consultar Lead',
+            'Remover Lead',
             'Relatorio do Funil de Vendas',
             'Sair'
         ]
@@ -31,6 +33,12 @@ function menu(){
             registrarAtividade()
         }
         else if(op==='Atualizar Lead'){}
+        else if(op==='Consultar Lead'){
+            consultarLead()
+        }
+        else if(op==='Remover Lead'){
+            removerLead();
+        }
         else if(op ==='Relatorio do Funil de Vendas'){
         }else if(op=== 'Sair'){
             console.log(chalk.blue.black('Sair do programa'))
@@ -63,7 +71,7 @@ function criarLead(){
             criarLead()
             return
         }
-        fs.writeFileSync(`leads/${nomeLead}.json`,'{"histórico": ""}',function(err){
+        fs.writeFileSync(`leads/${nomeLead}.json`,'{"historico": ""}',function(err){
             console.log(err)
         })
         console.log(chalk.green('Lead criado com sucesso'))
@@ -166,6 +174,45 @@ function exibirPipeline(){
     console.log(chalk.gray('Negociação'))
     console.log(chalk.gray('Fechamento'))
     menu()
+}
+
+function consultarLead(){
+    inquirer.prompt([{
+        name: 'nomeLead',
+        message: 'Qual o nome do lead que deseja consultar?'
+    }]).then((resp)=>{
+        const nomeLead = resp.nomeLead
+
+        if(!verificaLead(nomeLead))
+            return consultarLead(nomeLead)
+        const leadObj = getLead(nomeLead)
+        console.log(chalk.bgBlue.black(`O histórico do lead ${nomeLead} é: ${leadObj.historico}`))
+        menu()
+    }).catch(err => console.log(err))
+}
+
+function removerLead(){
+    inquirer.prompt([{
+        name: 'nomeLead',
+        message: 'Digite o nome do lead que deseja remover:'
+    }]).then((resp)=>{
+        const nomeLead = resp.nomeLead
+        if(!verificaLead(nomeLead))
+            return removerLead()
+        inquirer.prompt([{
+            type: 'confirm',
+            name: 'confirmar',
+            message: 'Deseja realmente remover o lead?'
+        }]).then((resp)=>{
+            if(resp.confirmar === true){
+                fs.unlinkSync(`leads/${nomeLead}.json`,function(err){
+                    console.log(err)
+                })
+                console.log(`Lead ${nomeLead} excluido com sucesso`)
+            }
+            menu()
+        }).catch(err => (console.log(err)))
+    })
 }
 
 menu()
